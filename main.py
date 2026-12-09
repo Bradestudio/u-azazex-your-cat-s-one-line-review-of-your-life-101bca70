@@ -21,6 +21,10 @@ LINE = (
     "Would not re-adopt. Keeping the sunbeam, though."
 )
 
+# The bounty caps the line at 199 characters; fail loudly instead of
+# silently shipping a line the judge would truncate.
+assert len(LINE) <= 199 and "\n" not in LINE, "line must fit one line of at most 199 characters"
+
 
 def main() -> None:
     out = Path(os.environ.get("OUTPUT_PATH", "/output/entry.txt"))
